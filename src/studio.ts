@@ -127,6 +127,9 @@ async function signIn() {
   $('signin').hidden = true;
   $('studio').hidden = false;
 }
+$('show-key').addEventListener('change', (event) => {
+  $<HTMLInputElement>('key').type = (event.target as HTMLInputElement).checked ? 'text' : 'password';
+});
 $('signin').addEventListener('submit', async (event) => {
   event.preventDefault();
   key = $<HTMLInputElement>('key').value;

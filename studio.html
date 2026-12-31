@@ -11,7 +11,8 @@
     <h1 class="text-4xl md:text-5xl">Studio</h1>
     <form id="signin" class="mt-8 max-w-sm">
       <label class="font-700" for="key">Studio password</label>
-      <input id="key" class="mt-2" type="password" autocomplete="current-password" required>
+      <input id="key" class="mt-2" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+      <label class="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-3"><input id="show-key" type="checkbox" class="size-5 accent-moss" autocomplete="off">Show password</label>
       <button class="button mt-4">Open the studio</button>
       <p id="signin-message" class="mt-3 text-lotus-deep" role="alert"></p>
     </form>
