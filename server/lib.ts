@@ -5,6 +5,8 @@ export interface Env {
 }
 
 export const SHELVES = ['zen', 'stories', 'thoughts', 'experiences', 'jokes', 'discussions'];
+/** A post is public once it is published and its date has come. Posts with a later date wait their turn. */
+export const LIVE = "published = 1 AND created_at <= strftime('%Y-%m-%dT%H:%M:%SZ', 'now')";
 export const FEELINGS = ['Calm', 'Hopeful', 'Amused', 'Understood', 'Thoughtful', 'Sad'];
 
 export const json = (data: unknown, status = 200) =>

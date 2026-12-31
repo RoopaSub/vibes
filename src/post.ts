@@ -1,7 +1,7 @@
 import { $, SHELVES, api, date, el, markCurrent, messageForm, type PostCard } from './common';
 
 interface Comment { name: string; feeling: string; body: string; created_at: string }
-type Post = Omit<PostCard, 'opening'> & { body: string; source: string; comments: Comment[] };
+type Post = Omit<PostCard, 'opening'> & { body: string; moral: string; source: string; comments: Comment[] };
 
 const slug = location.pathname.split('/').filter(Boolean)[1] ?? '';
 
@@ -14,7 +14,8 @@ api<Post>(`posts/${slug}`).then((post) => {
       el('a', { class: 'inline-flex min-h-11 items-center text-soft underline underline-offset-4', href: `/${post.shelf}` }, `More in ${shelf.name}`),
       el('h1', { class: 'mt-4 text-4xl md:text-6xl' }, post.title),
       el('p', { class: 'mt-4 text-soft' }, [post.source, date(post.created_at)].filter(Boolean).join('. ')),
-      el('div', { class: 'prose-post mt-10' }, ...post.body.split(/\n{2,}/).map((part) => el('p', {}, part)))));
+      el('div', { class: 'prose-post mt-10' }, ...post.body.split(/\n{2,}/).map((part) => el('p', {}, part))),
+      post.moral ? el('p', { class: 'mt-10 border-t border-lake pt-6 font-display text-2xl leading-snug text-moss' }, post.moral) : null));
 
   const comments = el('section', { class: 'mt-20 bg-sky', 'aria-labelledby': 'comments-title' },
     el('div', { class: 'mx-auto max-w-[42rem] px-5 py-16 md:py-20' },

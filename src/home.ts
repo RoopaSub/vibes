@@ -1,4 +1,6 @@
 import { $, api, el, messageForm, postList, type PostCard } from './common';
+import { svg as drawing } from './guide-parts';
+import { MOVES, picture } from './poses';
 
 const MOODS: { mood: string; say: string; label: string; href: string }[] = [
   { mood: 'Restless', say: 'Then there is nothing to read yet. Start with six slow breaths.', label: 'Go to the breathing lotus', href: '#breathe' },
@@ -19,6 +21,8 @@ api<PostCard[]>('posts')
   .catch((error: Error) => $('latest').replaceChildren(el('p', {}, `The latest posts could not be loaded. ${error.message}`)));
 
 $('note-form').append(messageForm('notes', { ask: 'How do you feel after your visit? (optional)', label: 'Your note', button: 'Send your note', done: 'Thank you. Your note has been sent to Roopa.' }));
+
+$('move-art').append(drawing(MOVES.shashankasana.view, picture(MOVES.shashankasana), 'A person resting in hare pose, folded forward over the knees'));
 
 // The breathing lotus
 const svg = document.getElementById('lotus')!;

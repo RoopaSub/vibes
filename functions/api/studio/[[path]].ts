@@ -22,7 +22,7 @@ export const onRequest: PagesFunction<Env, 'path'> = async ({ env, params, reque
 
   if (route === 'GET all') {
     const [posts, comments] = await env.DB.batch([
-      env.DB.prepare('SELECT id, slug, shelf, title, body, source, published, created_at FROM posts ORDER BY created_at DESC, id DESC'),
+      env.DB.prepare('SELECT id, slug, shelf, title, body, moral, source, published, created_at FROM posts ORDER BY created_at DESC, id DESC'),
       env.DB.prepare(`SELECT c.id, c.name, c.feeling, c.body, c.approved, c.created_at, p.title AS post_title, p.slug AS post_slug
         FROM comments c LEFT JOIN posts p ON p.id = c.post_id ORDER BY c.approved, c.id DESC LIMIT 1000`),
     ]);
@@ -32,22 +32,23 @@ export const onRequest: PagesFunction<Env, 'path'> = async ({ env, params, reque
   if (route === 'POST posts' || route === 'PUT posts/id') {
     const data = await readBody(request);
     if (!data) return fail('That could not be read. Please try again.');
-    const title = text(data.title), body = text(data.body), shelf = text(data.shelf), source = text(data.source).slice(0, 150);
+    const title = text(data.title), body = text(data.body), shelf = text(data.shelf), source = text(data.source).slice(0, 150), moral = text(data.moral);
     if (!title || !body) return fail('Add a title and some words first.');
     if (title.length > 150) return fail('Please keep the title under 150 characters.');
     if (body.length > 30_000) return fail('Please keep the post under 30,000 characters.');
+    if (moral.length > 160) return fail('Please keep the moral to one line, under 160 characters.');
     if (!SHELVES.includes(shelf)) return fail('Choose a section.');
     const published = data.published === true ? 1 : 0;
     if (route === 'POST posts') {
-      const row = await env.DB.prepare('INSERT INTO posts (slug, shelf, title, body, source, published) VALUES (?, ?, ?, ?, ?, ?) RETURNING id, slug')
-        .bind(await freeSlug(env, title), shelf, title, body, source, published).first();
+      const row = await env.DB.prepare('INSERT INTO posts (slug, shelf, title, body, source, published, moral) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id, slug')
+        .bind(await freeSlug(env, title), shelf, title, body, source, published, moral).first();
       return json(row, 201);
     }
     // The address stays the same after a title change, so shared links keep working.
     // A draft takes the date on which it is published.
     const row = await env.DB.prepare(`UPDATE posts SET shelf = ?1, title = ?2, body = ?3, source = ?4,
         created_at = CASE WHEN published = 0 AND ?5 = 1 THEN strftime('%Y-%m-%dT%H:%M:%SZ', 'now') ELSE created_at END,
-        published = ?5 WHERE id = ?6 RETURNING id, slug`).bind(shelf, title, body, source, published, id).first();
+        published = ?5, moral = ?7 WHERE id = ?6 RETURNING id, slug`).bind(shelf, title, body, source, published, id, moral).first();
     return row ? json(row) : fail('That post no longer exists.', 404);
   }
   if (route === 'DELETE posts/id') {
