@@ -1,5 +1,6 @@
 import { $, api, el, messageForm, postList, type PostCard } from './common';
 import { svg as drawing } from './guide-parts';
+import { calmMusic } from './music';
 import { MOVES, picture } from './poses';
 
 const MOODS: { mood: string; say: string; label: string; href: string }[] = [
@@ -48,9 +49,22 @@ function bloom(open: number) {
 const CLOSED = 0.3;
 bloom(still.matches ? 1 : 0.8);
 
+const musicBox = document.querySelector<HTMLInputElement>('#breathe-music')!;
+let audio: AudioContext | null = null, music: ReturnType<typeof calmMusic> | null = null;
+function playMusic() {
+  try {
+    audio ??= new AudioContext();
+    void audio.resume();
+    music = calmMusic(audio, musicBox.checked);
+  } catch { music = null; } // the breathing works without sound
+}
+musicBox.addEventListener('change', () => music?.audible(musicBox.checked));
+
 let timer = 0, running = false;
-function stop(message: string) {
+function stop(message: string, fade = 1.5) {
   running = false;
+  music?.end(fade);
+  music = null;
   clearTimeout(timer);
   svg.classList.remove('out');
   bloom(still.matches ? 1 : 0.8);
@@ -58,20 +72,23 @@ function stop(message: string) {
   button.textContent = 'Start breathing';
 }
 function breath(left: number) {
-  if (left === 0) return stop('Well done. How do you feel?');
+  if (left === 0) return stop('Well done. How do you feel?', 6);
   svg.classList.remove('out');
   if (!still.matches) bloom(1);
   word.textContent = 'Breathe in';
+  music?.breath('in', 4);
   timer = window.setTimeout(() => {
     svg.classList.add('out');
     if (!still.matches) bloom(CLOSED);
     word.textContent = 'Breathe out';
+    music?.breath('out', 6);
     timer = window.setTimeout(() => breath(left - 1), 6000);
   }, 4000);
 }
 button.addEventListener('click', () => {
   if (running) return stop('Ready when you are');
   running = true;
+  playMusic();
   button.textContent = 'Stop';
   word.textContent = 'Let your shoulders drop';
   if (!still.matches) bloom(CLOSED);
