@@ -1,8 +1,8 @@
-import { slugFrom, type Env } from '../../server/lib';
+import { LIVE, slugFrom, type Env } from '../../server/lib';
 
 // Serves the reading page with the post's own title and description, so shared links look right.
 export const onRequestGet: PagesFunction<Env, 'slug'> = async ({ env, params, request }) => {
-  const post = await env.DB.prepare('SELECT title, substr(body, 1, 180) AS opening FROM posts WHERE slug = ? AND published = 1')
+  const post = await env.DB.prepare(`SELECT title, substr(body, 1, 180) AS opening FROM posts WHERE slug = ? AND ${LIVE}`)
     .bind(slugFrom(params.slug)).first<{ title: string; opening: string }>();
   const page = await env.ASSETS.fetch(new URL(post ? '/post' : '/404', request.url));
   if (!post) return new Response(page.body, { status: 404, headers: page.headers });

@@ -1,6 +1,6 @@
 import { $, SHELVES, api, date, el, type ShelfId } from './common';
 
-interface Post { id: number; slug: string; shelf: ShelfId; title: string; body: string; source: string; published: number; created_at: string }
+interface Post { id: number; slug: string; shelf: ShelfId; title: string; body: string; moral: string; source: string; published: number; created_at: string }
 interface Comment { id: number; name: string; feeling: string; body: string; approved: number; created_at: string; post_title: string | null; post_slug: string | null }
 
 // The password lasts until this browser tab is closed.
@@ -10,6 +10,7 @@ const call = <T>(path: string, method = 'GET', body?: unknown) => api<T>(`studio
   headers: { Authorization: `Bearer ${encodeURIComponent(key)}`, 'Content-Type': 'application/json' },
 });
 
+const waiting = (post: Post) => post.created_at > new Date().toISOString();
 let editing: Post | null = null;
 const message = el('p', { class: 'mt-4 font-700', role: 'status' });
 const say = (words: string) => { message.textContent = words; };
@@ -23,6 +24,7 @@ const shelf = el('select', {}, ...Object.entries(SHELVES).map(([id, s]) => el('o
 const title = el('input', { maxlength: '150' });
 const body = el('textarea', { rows: '14', maxlength: '30000' });
 const source = el('input', { maxlength: '150' });
+const moral = el('input', { maxlength: '160' });
 const heading = el('h2', { class: 'text-3xl' });
 const publish = el('button', { type: 'button', class: 'button' });
 const draft = el('button', { type: 'button', class: 'button-quiet' });
@@ -35,6 +37,7 @@ function load(post: Post | null) {
   title.value = post?.title ?? '';
   body.value = post?.body ?? '';
   source.value = post?.source ?? '';
+  moral.value = post?.moral ?? '';
   heading.textContent = post ? 'Edit this post' : 'Write something new';
   publish.textContent = post?.published ? 'Save changes' : 'Publish now';
   draft.textContent = post?.published ? 'Take off the site' : 'Save as draft';
@@ -43,10 +46,11 @@ function load(post: Post | null) {
 async function save(published: boolean) {
   publish.disabled = draft.disabled = true;
   say('Saving…');
+  const later = editing?.published && waiting(editing);
   try {
-    await call(editing ? `posts/${editing.id}` : 'posts', editing ? 'PUT' : 'POST', { shelf: shelf.value, title: title.value, body: body.value, source: source.value, published });
+    await call(editing ? `posts/${editing.id}` : 'posts', editing ? 'PUT' : 'POST', { shelf: shelf.value, title: title.value, body: body.value, source: source.value, moral: moral.value, published });
     load(null);
-    say(published ? 'Saved. It is on the site now.' : 'Saved as a draft. Only you can see it.');
+    say(published ? (later ? 'Saved. It will appear on its day.' : 'Saved. It is on the site now.') : 'Saved as a draft. Only you can see it.');
     await refresh();
   } catch (error) { say((error as Error).message); }
   publish.disabled = draft.disabled = false;
@@ -94,8 +98,8 @@ async function refresh() {
       const edit = el('button', { type: 'button', class: 'button-quiet' }, 'Edit this post');
       edit.addEventListener('click', () => { load(p); say(''); heading.scrollIntoView(); title.focus({ preventScroll: true }); });
       return el('li', { class: 'flex flex-wrap items-center justify-between gap-3' },
-        el('div', {}, p.published ? el('a', { class: 'text-lg underline underline-offset-4', href: `/read/${encodeURIComponent(p.slug)}` }, p.title) : el('span', { class: 'text-lg' }, p.title),
-          el('p', { class: 'text-base text-soft' }, `${SHELVES[p.shelf].name}, ${p.published ? date(p.created_at) : 'draft'}`)),
+        el('div', {}, p.published && !waiting(p) ? el('a', { class: 'text-lg underline underline-offset-4', href: `/read/${encodeURIComponent(p.slug)}` }, p.title) : el('span', { class: 'text-lg' }, p.title),
+          el('p', { class: 'text-base text-soft' }, `${SHELVES[p.shelf].name}, ${!p.published ? 'draft' : waiting(p) ? `appears on ${date(p.created_at)}` : date(p.created_at)}`)),
         el('div', { class: 'flex flex-wrap gap-2' }, edit,
           remove('Delete this post', `Delete “${p.title}” and its comments for good? This cannot be undone.`, `posts/${p.id}`, () => { if (editing?.id === p.id) load(null); })));
     }))));
@@ -110,6 +114,7 @@ function open() {
       el('section', { class: 'mt-6' }, heading,
         field('p-shelf', 'Section', shelf), field('p-title', 'Title', title),
         field('p-body', 'Your words', body, 'Leave an empty line between paragraphs.'),
+        field('p-moral', 'Moral (optional)', moral, 'One short line at the end of a story.'),
         field('p-source', 'Where it comes from (optional)', source, 'For example: Traditional Zen story, retold.'),
         el('div', { class: 'mt-6 flex flex-wrap gap-3' }, publish, draft, cancel), message),
       el('div', { class: 'lg:-mt-8' }, inbox)),

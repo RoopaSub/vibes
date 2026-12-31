@@ -11,7 +11,7 @@ const header = `
   <a href="/" class="inline-flex min-h-11 items-center gap-3 font-display text-2xl font-600"><img src="/favicon.svg" width="34" height="34" alt="">Vibes</a>
   <button id="menu-button" type="button" class="button-quiet lg:hidden" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Main">
-    <ul class="flex flex-col lg:flex-row">${menu}<li><a class="${link}" href="/#breathe">Breathe</a></li></ul>
+    <ul class="flex flex-col lg:flex-row">${menu}<li><a class="${link}" href="/breathe">Breathe</a></li><li><a class="${link}" href="/yoga">Yoga</a></li></ul>
   </nav>
 </header>`;
 
@@ -59,5 +59,5 @@ export default defineConfig({
       },
     },
   ],
-  build: { rollupOptions: { input: ['index.html', 'shelf.html', 'post.html', 'studio.html', '404.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'shelf.html', 'post.html', 'breathe.html', 'yoga.html', 'studio.html', '404.html'] } },
 });

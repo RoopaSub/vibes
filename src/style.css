@@ -79,6 +79,13 @@
   .lotus path { transform-origin: 0 0; transition: transform 4s ease-in-out; }
   .lotus.out path { transition-duration: 6s; }
 
+  /* The breathing counter. The script sets the size and the time of each breath. */
+  .breath-ring { position: relative; display: grid; place-items: center; width: 14rem; height: 14rem; margin-inline: auto; border: 2px solid #6f9c9e; border-radius: 50%; }
+  .breath-ring > * { grid-area: 1 / 1; }
+  .breath-disc { width: 100%; height: 100%; border-radius: 50%; background: #f8dfe4; transform: scale(0.55); transition: transform 1s linear; }
+  .nostril { min-width: 6.5rem; padding: 0.45rem 0.9rem; border: 1px solid #6f8a85; border-radius: 0.5rem; }
+  .nostril.open { background: var(--color-deep); border-color: var(--color-deep); color: #fff; font-weight: 700; }
+
   .prose-post { font-size: 1.1875rem; line-height: 1.85; }
   .prose-post p { white-space: pre-line; overflow-wrap: anywhere; }
   .prose-post p + p { margin-top: 1.35em; }
@@ -86,6 +93,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .breath-disc { transition: none; }
   .button, .button-quiet, .shelf-link img, .js #menu { transition-property: opacity, background-color, visibility; }
   .button:active, .button-quiet:active, .shelf-link:hover img { transform: none; }
 }
