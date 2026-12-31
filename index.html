@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- head: Vibes by Roopa Subramanian | A quiet place to read: Zen stories, thoughts, experiences, gentle jokes and discussions from Roopa Subramanian. -->
+  <script type="module" src="/src/home.ts"></script>
+</head>
+<body>
+  <div class="hero">
+    <picture>
+      <source media="(max-width: 700px)" srcset="/art/hero-phone.svg">
+      <img class="hero-art" src="/art/hero.svg" alt="Balanced stones and lotus flowers on a still lake, with misty mountains behind" fetchpriority="high">
+    </picture>
+    <!-- header -->
+    <div class="relative z-10 mx-auto w-full max-w-[1400px] px-5 pt-4 md:px-10 md:pt-6">
+      <h1 class="font-display text-[clamp(3.6rem,9vw,8rem)] leading-none">Vibes</h1>
+      <p class="mt-4 max-w-[30ch] text-xl leading-normal md:text-2xl">Stories, thoughts and a little quiet, from Roopa Subramanian.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="button" href="/zen">Read Zen stories</a>
+        <a class="button-quiet" href="#breathe">Breathe for a minute</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-32" aria-label="Introduction">
+      <div class="max-w-[46rem] md:ml-[16%]">
+        <p class="font-display text-[clamp(1.6rem,3vw,2.5rem)] leading-snug">This is where I put the things I would like to say.</p>
+        <p class="mt-6 text-lg">Some are stories. Some are blog posts, or things that happened to me. Others are just thoughts I am still turning over. I hope something here helps your mind slow down, and I would love to hear how it made you feel.</p>
+        <p class="mt-4 text-lg">Roopa</p>
+      </div>
+    </section>
+
+    <section class="bg-dawn" aria-labelledby="mood-title">
+      <div class="mx-auto grid max-w-[1400px] gap-8 px-5 py-14 md:grid-cols-[1fr_1.35fr] md:gap-16 md:px-10 md:py-20">
+        <div>
+          <h2 id="mood-title" class="text-3xl md:text-4xl">How are you feeling today?</h2>
+          <p class="mt-3 max-w-[38ch] text-soft">Pick what is closest. Your choice stays on this page and is not saved.</p>
+        </div>
+        <div>
+          <fieldset id="moods" class="flex flex-wrap gap-3"><legend class="sr-only">How are you feeling today?</legend></fieldset>
+          <div id="mood-answer" class="mt-7 min-h-28" aria-live="polite"><p class="text-soft">I will suggest somewhere to start.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28" aria-labelledby="shelves-title">
+      <h2 id="shelves-title" class="text-3xl md:text-5xl">Choose where to wander</h2>
+      <div class="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-12">
+        <a class="shelf-link md:col-span-7" href="/zen"><div class="art aspect-[3/2]"><img src="/art/zen.svg" alt=""></div><h3 class="mt-4 text-3xl">Zen</h3><p class="mt-1 text-soft">Short, old stories with room to think afterwards</p></a>
+        <a class="shelf-link md:col-span-5 md:self-end" href="/stories"><div class="art aspect-[3/2] md:aspect-[5/4]"><img src="/art/stories.svg" alt=""></div><h3 class="mt-4 text-3xl">Stories</h3><p class="mt-1 text-soft">Tales to read slowly, new and old</p></a>
+        <a class="shelf-link md:col-span-4" href="/thoughts"><div class="art aspect-[3/2] md:aspect-auto md:h-[clamp(14rem,22vw,20rem)]"><img src="/art/thoughts.svg" alt="" loading="lazy"></div><h3 class="mt-4 text-2xl">Thoughts</h3><p class="mt-1 text-soft">Things on my mind</p></a>
+        <a class="shelf-link md:col-span-8" href="/experiences"><div class="art aspect-[3/2] md:aspect-auto md:h-[clamp(14rem,22vw,20rem)]"><img src="/art/experiences.svg" alt="" loading="lazy"></div><h3 class="mt-4 text-2xl">Experiences</h3><p class="mt-1 text-soft">Moments from my own life, and what they left with me</p></a>
+        <a class="shelf-link md:col-span-6" href="/jokes"><div class="art aspect-[3/2] md:aspect-[2/1]"><img src="/art/jokes.svg" alt="" loading="lazy"></div><h3 class="mt-4 text-2xl">Jokes</h3><p class="mt-1 text-soft">Something small to smile at</p></a>
+        <a class="shelf-link md:col-span-6" href="/discussions"><div class="art aspect-[3/2] md:aspect-[2/1]"><img src="/art/discussions.svg" alt="" loading="lazy"></div><h3 class="mt-4 text-2xl">Discussions</h3><p class="mt-1 text-soft">Questions to talk about together</p></a>
+      </div>
+    </section>
+
+    <section class="bg-dew" aria-labelledby="latest-title">
+      <div class="mx-auto grid max-w-[1400px] gap-8 px-5 py-16 md:grid-cols-[1fr_2fr] md:px-10 md:py-24">
+        <h2 id="latest-title" class="text-3xl md:text-4xl">New here</h2>
+        <div id="latest" aria-live="polite"><p class="text-soft">Loading the latest posts…</p></div>
+      </div>
+    </section>
+
+    <section id="breathe" class="bg-deep text-mist" aria-labelledby="breathe-title">
+      <div class="mx-auto grid max-w-[1400px] items-center gap-6 px-5 py-20 md:grid-cols-2 md:gap-12 md:px-10 md:py-28">
+        <div class="md:order-2 md:pl-8">
+          <h2 id="breathe-title" class="text-4xl text-white md:text-5xl">Breathe for a minute</h2>
+          <p class="mt-4 max-w-[42ch]">Breathe in while the lotus opens for four seconds. Breathe out while it closes for six. If you feel dizzy or uncomfortable, stop and breathe as you normally do.</p>
+          <button id="breathe-button" type="button" class="button-quiet mt-7 min-w-44">Start breathing</button>
+        </div>
+        <div class="text-center">
+          <svg id="lotus" class="lotus mx-auto w-full max-w-[34rem]" viewBox="-230 -215 460 270" aria-hidden="true">
+            <defs>
+              <linearGradient id="petal-back" x2="0" y2="1"><stop offset="0" stop-color="#dc8fa6"/><stop offset=".75" stop-color="#f8dfe4"/><stop offset="1" stop-color="#fff"/></linearGradient>
+              <linearGradient id="petal-front" x2="0" y2="1"><stop offset="0" stop-color="#e9aebd"/><stop offset=".6" stop-color="#fbebee"/><stop offset="1" stop-color="#fff"/></linearGradient>
+            </defs>
+            <ellipse cx="0" cy="12" rx="190" ry="34" fill="#4f7a63"/><ellipse cx="0" cy="6" rx="190" ry="34" fill="#6d9875"/>
+          </svg>
+          <p id="breathe-word" class="mt-2 min-h-12 font-display text-3xl text-white" aria-live="polite">Ready when you are</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28" aria-labelledby="ground-title">
+      <div class="md:grid md:grid-cols-[1fr_1.5fr] md:gap-16">
+        <div>
+          <h2 id="ground-title" class="text-3xl md:text-4xl">When your thoughts are racing</h2>
+          <p class="mt-4 max-w-[40ch] text-soft">Look around you and go down the list, one line at a time. This is a common grounding exercise. It brings your attention back to where you are.</p>
+        </div>
+        <ol class="mt-10 font-display leading-tight md:mt-0">
+          <li class="text-[2.6rem] md:text-6xl">Five things you see</li>
+          <li class="mt-5 text-[2.2rem] md:text-5xl">Four things you can touch</li>
+          <li class="mt-5 text-[1.85rem] md:text-4xl">Three things you hear</li>
+          <li class="mt-5 text-[1.5rem] md:text-3xl">Two things you smell</li>
+          <li class="mt-5 text-[1.25rem] md:text-2xl">One thing you taste</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bg-sky" aria-labelledby="note-title">
+      <div class="grid md:grid-cols-[0.8fr_1.2fr]">
+        <img class="h-72 w-full object-cover object-[50%_78%] md:h-full md:object-center" src="/art/fountain.svg" alt="Water flowing from a bamboo spout into a stone basin" loading="lazy">
+        <div class="px-5 py-14 md:px-16 md:py-24">
+          <h2 id="note-title" class="text-3xl md:text-4xl">Tell me what you think</h2>
+          <p class="mt-3 max-w-[46ch] text-soft">What helped, what didn’t, or what you would like to read next. This goes only to me and does not appear on the site.</p>
+          <div id="note-form" class="mt-8 max-w-[38rem]"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- footer -->
+</body>
+</html>

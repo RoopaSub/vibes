@@ -1,0 +1,9 @@
+name = "vibes"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vibes"
+database_id = "64684c47-e52e-4ad4-9190-feb235bd6396"
+migrations_dir = "migrations"
