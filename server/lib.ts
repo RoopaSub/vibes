@@ -64,12 +64,14 @@ async function used(env: Env, request: Request, kind: string) {
 
 /** Returns a refusal, or null when the request carries the right studio password. */
 export async function refuse(env: Env, request: Request): Promise<Response | null> {
-  if (!env.STUDIO_KEY || env.STUDIO_KEY.length < 12) return fail('The studio password has not been set up yet.', 503);
+  // Spaces at either end are easy to paste by accident and impossible to see, so they never count.
+  const password = (env.STUDIO_KEY ?? '').trim();
+  if (password.length < 12) return fail('The studio password has not been set up yet.', 503);
   if ((await used(env, request, 'signin')) >= 20) return fail('Too many wrong passwords today. Try again tomorrow.', 429);
   const given = (request.headers.get('Authorization') ?? '').replace(/^Bearer /, '');
   let sent = '';
-  try { sent = decodeURIComponent(given); } catch { /* not a valid password */ }
-  const [a, b] = await Promise.all([digest(sent), digest(env.STUDIO_KEY)]);
+  try { sent = decodeURIComponent(given).trim(); } catch { /* not a valid password */ }
+  const [a, b] = await Promise.all([digest(sent), digest(password)]);
   if (crypto.subtle.timingSafeEqual(a, b)) return null;
   await withinLimit(env, request, 'signin', 20);
   return fail('That password is not right.', 401);
